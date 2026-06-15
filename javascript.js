@@ -18,3 +18,30 @@ function getComputerChoice (){
 
 console.log(getComputerChoice())
 
+//getting the user input
+
+//constructing user interface prompt message
+
+
+
+function getHumanChoice(){
+    let userChoice = window.prompt()
+    console.log(userChoice)
+    if (userChoice === null){
+        return ("try again");
+    }
+    
+    else if (userChoice.toLowerCase()=== "paper"){
+        return ("Paper");
+
+    }
+    else if (userChoice.toLowerCase()==="rock"){
+        return ("Rock");
+    }
+
+    else {
+        return ("Scissor");
+    }
+}
+console.log(getHumanChoice())
+
