@@ -1,10 +1,12 @@
 
+//creating global variables to keep track of the score.
 
+let humanScore = 0 ;
+let computerScore = 0;
 //getting the computer to make random choice
 
 function getComputerChoice (){
     let choice = Math.random();
-    console.log(choice)
     if (choice <= 0.35){
         return ("Rock");
     }
@@ -16,7 +18,7 @@ function getComputerChoice (){
     }
 }
 
-console.log(getComputerChoice())
+// console.log(getComputerChoice());
 
 //getting the user input
 
@@ -26,8 +28,9 @@ console.log(getComputerChoice())
 
 function getHumanChoice(){
     let userChoice = window.prompt()
-    console.log(userChoice)
-    if (userChoice === null){
+    // console.log(userChoice)
+
+    if (userChoice === null ){
         return ("try again");
     }
     
@@ -43,5 +46,43 @@ function getHumanChoice(){
         return ("Scissor");
     }
 }
-console.log(getHumanChoice())
+//  console.log(getHumanChoice());
 
+
+function playRround(x,y){
+
+    if (x===y){
+        return("try again")
+    }
+
+
+    else if (x==="Rock"&& y==="Paper"){
+            //  m = computerScore +1
+            return ("computer wins")
+    }
+    else if (x==="Rock"&& y==="Scissor"){
+            //  z = humanScore+1
+            return ("User wins")
+    }
+    else if (x==="Paper"&& y==="Scissor"){
+            //  m = computerScore +1
+            return ("computer wins")
+    }
+    else if (x==="Paper" && y==="Rock"){
+            //  z = humanScore+1
+            return ("User wins")
+    }
+    else if (x==="Scissor"&& y==="Rock"){
+            //  m = computerScore +1
+            return ("computer wins")
+    }
+    else  {
+            //  z = humanScore+1
+            return ("User wins")
+    }
+}
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+console.log(humanSelection,computerSelection);
+
+console.log(playRround(humanSelection,computerSelection))
