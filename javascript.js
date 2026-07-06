@@ -1,8 +1,7 @@
 
 //creating global variables to keep track of the score.
 
-let humanScore = 0 ;
-let computerScore = 0;
+
 //getting the computer to make random choice
 
 function getComputerChoice (){
@@ -49,7 +48,7 @@ function getHumanChoice(){
 //  console.log(getHumanChoice());
 
 
-function playRround(x,y){
+function playRound(x,y){
 
     if (x===y){
         return("try again")
@@ -57,32 +56,50 @@ function playRround(x,y){
 
 
     else if (x==="Rock"&& y==="Paper"){
-            //  m = computerScore +1
+            
             return ("computer wins")
     }
     else if (x==="Rock"&& y==="Scissor"){
-            //  z = humanScore+1
+           
             return ("User wins")
     }
     else if (x==="Paper"&& y==="Scissor"){
-            //  m = computerScore +1
+            
             return ("computer wins")
     }
     else if (x==="Paper" && y==="Rock"){
-            //  z = humanScore+1
+           
             return ("User wins")
     }
     else if (x==="Scissor"&& y==="Rock"){
-            //  m = computerScore +1
+            
             return ("computer wins")
     }
     else  {
-            //  z = humanScore+1
+            
             return ("User wins")
     }
 }
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-console.log(humanSelection,computerSelection);
+//counting the core;
+let humanScore = 0 ;
+let computerScore = 0;
 
-console.log(playRround(humanSelection,computerSelection))
+for (let trial = 1;trial <= 5;trial++){
+    let humanSelection = getHumanChoice();
+    let computerSelection = getComputerChoice();
+    let result = playRound(humanSelection,computerSelection);
+    console.log(result);
+    if (result === "computer wins"){
+        computerScore++;
+
+    }
+    else if (result==="User wins"){
+        humanScore++;
+        
+    }
+}
+console.log(humanScore,computerScore);
+
+//if the computer wins that means computer score = 1
+//computer score is computer score +1
+//same for the human score 
